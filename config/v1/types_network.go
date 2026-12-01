@@ -193,8 +193,6 @@ type NetworkList struct {
 // NetworkMigration represents the network migration status.
 type NetworkMigration struct {
 	// networkType is the target plugin that is being deployed.
-	// DEPRECATED: network type migration is no longer supported,
-	// so this should always be unset.
 	// +optional
 	NetworkType string `json:"networkType,omitempty"`
 

@@ -18613,7 +18613,7 @@ func schema_openshift_api_config_v1_NetworkMigration(ref common.ReferenceCallbac
 				Properties: map[string]spec.Schema{
 					"networkType": {
 						SchemaProps: spec.SchemaProps{
-							Description: "networkType is the target plugin that is being deployed. DEPRECATED: network type migration is no longer supported, so this should always be unset.",
+							Description: "networkType is the target plugin that is being deployed.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -63001,7 +63001,7 @@ func schema_openshift_api_operator_v1_NetworkMigration(ref common.ReferenceCallb
 					},
 					"networkType": {
 						SchemaProps: spec.SchemaProps{
-							Description: "networkType was previously used when changing the default network type. DEPRECATED: network type migration is no longer supported, and setting this to a non-empty value will result in the network operator rejecting the configuration.",
+							Description: "networkType is the target default network type for a live migration. The supported migration is from Calico to OVNKubernetes.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -63014,7 +63014,7 @@ func schema_openshift_api_operator_v1_NetworkMigration(ref common.ReferenceCallb
 					},
 					"mode": {
 						SchemaProps: spec.SchemaProps{
-							Description: "mode indicates the mode of network type migration. DEPRECATED: network type migration is no longer supported, and setting this to a non-empty value will result in the network operator rejecting the configuration.",
+							Description: "mode indicates the mode of network type migration. Calico to OVNKubernetes migration requires Live mode.",
 							Type:        []string{"string"},
 							Format:      "",
 						},

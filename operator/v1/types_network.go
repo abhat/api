@@ -142,16 +142,14 @@ type NetworkSpec struct {
 
 // NetworkMigrationMode is an enumeration of the possible mode of the network migration
 // Valid values are "Live", "Offline" and omitted.
-// DEPRECATED: network type migration is no longer supported.
 // +kubebuilder:validation:Enum:=Live;Offline;""
 type NetworkMigrationMode string
 
 const (
 	// A "Live" migration operation will not cause service interruption by migrating the CNI of each node one by one. The cluster network will work as normal during the network migration.
-	// DEPRECATED: network type migration is no longer supported.
 	LiveNetworkMigrationMode NetworkMigrationMode = "Live"
 	// An "Offline" migration operation will cause service interruption. During an "Offline" migration, two rounds of node reboots are required. The cluster network will be malfunctioning during the network migration.
-	// DEPRECATED: network type migration is no longer supported.
+	// DEPRECATED: offline network type migration is no longer supported.
 	OfflineNetworkMigrationMode NetworkMigrationMode = "Offline"
 )
 
@@ -164,10 +162,8 @@ type NetworkMigration struct {
 	// +optional
 	MTU *MTUMigration `json:"mtu,omitempty"`
 
-	// networkType was previously used when changing the default network type.
-	// DEPRECATED: network type migration is no longer supported, and setting
-	// this to a non-empty value will result in the network operator rejecting
-	// the configuration.
+	// networkType is the target default network type for a live migration.
+	// The supported migration is from Calico to OVNKubernetes.
 	// +optional
 	NetworkType string `json:"networkType,omitempty"`
 
@@ -179,10 +175,8 @@ type NetworkMigration struct {
 	// +optional
 	Features *FeaturesMigration `json:"features,omitempty"`
 
-	// mode indicates the mode of network type migration.
-	// DEPRECATED: network type migration is no longer supported, and setting
-	// this to a non-empty value will result in the network operator rejecting
-	// the configuration.
+	// mode indicates the mode of network type migration. Calico to
+	// OVNKubernetes migration requires Live mode.
 	// +optional
 	Mode NetworkMigrationMode `json:"mode,omitempty"`
 }
@@ -843,6 +837,9 @@ const (
 
 	// NetworkTypeOVNKubernetes means the ovn-kubernetes plugin will be configured.
 	NetworkTypeOVNKubernetes NetworkType = "OVNKubernetes"
+
+	// NetworkTypeCalico means an externally managed Calico plugin is configured.
+	NetworkTypeCalico NetworkType = "Calico"
 
 	// NetworkTypeRaw
 	NetworkTypeRaw NetworkType = "Raw"
